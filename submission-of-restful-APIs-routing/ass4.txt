@@ -1,0 +1,23 @@
+data 
+let authors = [
+  { id: 1, name: 'George Orwell' },
+  { id: 2, name: 'Harper Lee' }
+];
+let authorId = 3;
+
+
+create 
+app.post('/api/authors', (req, res) => {
+  const { name } = req.body;
+
+  const newAuthor = { id: authorId++, name };
+  authors.push(newAuthor);
+
+  res.status(201).json(newAuthor);
+});
+
+
+read all
+app.get('/api/authors', (req, res) => {
+  res.json(authors);
+});
